@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODS 3: Salud y Bienestar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --ods-green: #4C9F38;
+            --ods-light-green: #eef7ed;
+            --ods-border: #2c5e21;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            color: #1f2937;
+        }
+
+        /* Contenedores con fondo, borde, padding y margen */
+        .container-box {
+            background-color: var(--ods-light-green);
+            border: 3px solid var(--ods-border);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .hidden-view {
+            display: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            display: block;
+        }
+
+        .infographic-box {
+            background: linear-gradient(135deg, #4C9F38 0%, #2c5e21 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 1rem;
+        }
+
+        /* Video responsivo */
+        .video-container {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: black;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .btn-ods {
+            background-color: white;
+            color: var(--ods-border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-block;
+            margin-top: 1.5rem;
+            text-decoration: none;
+        }
+        
+        .btn-ods:hover {
+            background-color: #f3f4f6;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-2xl font-bold text-[#4C9F38] mb-4 md:mb-0">ODS 3: Salud y Bienestar</h1>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+
+        <!-- PÁGINA INDEX -->
+        <section id="index-view">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2 text-gray-800">Página Principal: Introducción</h2>
+                <p class="text-lg text-gray-600">Garantizar una vida sana y promover el bienestar para todos en todas las edades.</p>
+            </div>
+
+            <!-- Contenedor 1: Menú Index (5 enlaces) -->
+            <div id="nav-index" class="container-box">
+                <h3 class="font-bold mb-3 text-green-800 text-xl">Menú de Navegación</h3>
+                <ul class="flex flex-wrap gap-4">
+                    <li><a href="#idx-el1" class="text-green-700 hover:underline font-medium">1. Imagen Principal</a></li>
+                    <li><a href="#idx-el2" class="text-green-700 hover:underline font-medium">2. Objetivos y Metas</a></li>
+                    <li><a href="#idx-el3" class="text-green-700 hover:underline font-medium">3. Saber más</a></li>
+                    <li><a href="#idx-el4" class="text-green-700 hover:underline font-medium">4. Infografía</a></li>
+                    <li><button onclick="switchPage('secundaria')" class="bg-green-600 text-white px-4 py-1 rounded hover:bg-green-700 font-bold transition-colors">Ir a Página Secundaria</button></li>
+                </ul>
+            </div>
+
+            <!-- Elemento 1: Imagen -->
+            <div id="idx-el1" class="container-box">
+                <h3 class="text-xl font-bold mb-2">Salud Universal</h3>
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80" alt="Médicos trabajando">
+            </div>
+
+            <!-- Elemento 2: Texto Metas + 2 Imágenes -->
+            <div id="idx-el2" class="container-box">
+                <h3 class="text-xl font-bold mb-4">Metas de la Agenda 2030</h3>
+                <p class="mb-4 text-gray-700">El objetivo principal para el 2030 es reducir la mortalidad materna mundial a menos de 70 por cada 100.000 nacidos vivos.</p>
+                
+                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=80" alt="Material médico">
+                
+                <h4 class="font-bold mt-6 mb-2 text-lg">Prevención y Tratamiento</h4>
+                <p class="mb-4 text-gray-700">Debemos fortalecer la prevención y el tratamiento del abuso de sustancias adictivas y garantizar el acceso universal a servicios de salud sexual y reproductiva.</p>
+                
+                <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1000&q=80" alt="Investigación médica">
+                
+                <p class="mt-4 text-gray-700 font-semibold italic text-center">Garantizar una cobertura sanitaria universal es clave para no dejar a nadie atrás.</p>
+            </div>
+
+            <!-- Elemento 3: Lista + 3 Links -->
+            <div id="idx-el3" class="container-box">
+                <h3 class="text-xl font-bold mb-4">Para saber más</h3>
+                <ul class="list-disc pl-6 space-y-2 mb-4">
+                    <li>Consulta el portal oficial de las Naciones Unidas.</li>
+                    <li>Explora las estadísticas mundiales de la OMS.</li>
+                    <li>Lee sobre iniciativas de salud en las Américas.</li>
+                </ul>
+                <div class="mt-6 flex flex-col gap-3">
+                    <a href="https://www.un.org/sustainabledevelopment/es/health/" target="_blank" class="text-blue-600 font-bold hover:underline">Link 1: ONU - Desarrollo Sostenible</a>
+                    <a href="https://www.who.int/es" target="_blank" class="text-blue-600 font-bold hover:underline">Link 2: OMS - Organización Mundial de la Salud</a>
+                    <a href="https://www.paho.org/es" target="_blank" class="text-blue-600 font-bold hover:underline">Link 3: OPS - Organización Panamericana de la Salud</a>
+                </div>
+            </div>
+
+            <!-- Elemento 4: Infografía con Botón al PDF -->
+            <div id="idx-el4" class="container-box">
+                <h3 class="text-xl font-bold mb-4">Infografía del Bienestar</h3>
+                <div class="infographic-box">
+                    <p class="font-bold text-xl mb-4">Pilares del ODS 3</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-white">
+                        <div class="p-4 border-2 border-white rounded bg-white/10">VIDA SANA</div>
+                        <div class="p-4 border-2 border-white rounded bg-white/10">BIENESTAR</div>
+                        <div class="p-4 border-2 border-white rounded bg-white/10">PREVENCIÓN</div>
+                    </div>
+                    
+                    <a href="https://www.un.org/sustainabledevelopment/wp-content/uploads/sites/3/2024/01/2309739_S_SDG_2023_infographics_3-3.pdf" target="_blank" class="btn-ods">
+                        Ver Infografía Completa (PDF)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA SECUNDARIA -->
+        <section id="secundaria-view" class="hidden-view">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2 text-gray-800">Página Secundaria: Datos Destacables</h2>
+                <p class="text-lg text-gray-600">Estadísticas críticas y noticias sobre el progreso global en salud.</p>
+            </div>
+
+            <!-- Contenedor 1: Menú Secundaria (5 enlaces) -->
+            <div id="nav-sec" class="container-box">
+                <h3 class="font-bold mb-3 text-green-800 text-xl">Menú de Navegación</h3>
+                <ul class="flex flex-wrap gap-4">
+                    <li><a href="#sec-el1" class="text-green-700 hover:underline font-medium">1. Datos Visuales</a></li>
+                    <li><a href="#sec-el2" class="text-green-700 hover:underline font-medium">2. Análisis Crítico</a></li>
+                    <li><a href="#sec-el3" class="text-green-700 hover:underline font-medium">3. Noticias</a></li>
+                    <li><a href="#sec-el4" class="text-green-700 hover:underline font-medium">4. Video ODS 3</a></li>
+                    <li><button onclick="switchPage('index')" class="bg-green-600 text-white px-4 py-1 rounded hover:bg-green-700 font-bold transition-colors">Volver a Página Principal</button></li>
+                </ul>
+            </div>
+
+            <!-- Elemento 1: Imagen -->
+            <div id="sec-el1" class="container-box">
+                <h3 class="text-xl font-bold mb-2">Estadísticas Globales de Salud</h3>
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="Gráficos de datos médicos">
+            </div>
+
+            <!-- Elemento 2: Datos Destacables + 2 Imágenes -->
+            <div id="sec-el2" class="container-box">
+                <h3 class="text-xl font-bold mb-4">Realidades Impactantes</h3>
+                <p class="mb-4 text-gray-700">A pesar de los avances, más de 5 millones de niños mueren cada año antes de cumplir los 5 años por causas que se pueden prevenir.</p>
+                
+                <img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&w=1000&q=80" alt="Atención infantil">
+                
+                <h4 class="font-bold mt-6 mb-2 text-lg">Éxitos en la Inmunización</h4>
+                <p class="mb-4 text-gray-700">La vacunación contra el sarampión ha salvado más de 15 millones de vidas desde el año 2000, demostrando que la inversión en salud funciona.</p>
+                
+                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1000&q=80" alt="Vacunación">
+                
+                <p class="mt-4 text-gray-700 italic">El acceso a medicamentos esenciales sigue siendo un desafío en los países en desarrollo.</p>
+            </div>
+
+            <!-- Elemento 3: Noticias -->
+            <div id="sec-el3" class="container-box">
+                <h3 class="text-xl font-bold mb-4">Noticias de Actualidad</h3>
+                <ul class="list-disc pl-6 space-y-2 mb-4">
+                    <li><a href="https://news.un.org/es/tags/salud" target="_blank" class="text-blue-600 font-bold hover:underline">ONU Noticias - Salud</a></li>
+                    <li><a href="https://www.who.int/es/news" target="_blank" class="text-blue-600 font-bold hover:underline">Centro de Prensa de la OMS</a></li>
+                    <li><a href="https://elpais.com/noticias/salud-publica/" target="_blank" class="text-blue-600 font-bold hover:underline">El País - Salud Pública</a></li>
+                </ul>
+            </div>
+
+            <!-- Elemento 4: Video ODS 3 (ACTUALIZADO) -->
+            <div id="sec-el4" class="container-box">
+                <h3 class="text-xl font-bold mb-4">Video Informativo: ODS 3</h3>
+                <div class="video-container">
+                    <!-- 
+                         He convertido el enlace normal de YouTube en uno de inserción (/embed/)
+                         para que sea compatible con la reproducción directa en la página.
+                    -->
+                    <iframe 
+                        src="https://www.youtube.com/embed/GdySQGTtNL4" 
+                        title="ODS 3: SALUD Y BIENESTAR" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="mt-4 text-sm text-gray-500 italic text-center">Vídeo explicativo sobre los retos del Objetivo 3.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#2c5e21] text-white py-8 mt-12 text-center">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-bold text-lg mb-2">ODS 3 - Salud y Bienestar</p>
+            <p class="text-sm opacity-80 italic">"Garantizar una vida sana y promover el bienestar para todos en todas las edades"</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchPage(view) {
+            const idx = document.getElementById('index-view');
+            const sec = document.getElementById('secundaria-view');
+            if (view === 'index') {
+                idx.classList.remove('hidden-view');
+                sec.classList.add('hidden-view');
+            } else {
+                idx.classList.add('hidden-view');
+                sec.classList.remove('hidden-view');
+            }
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
